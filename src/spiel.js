@@ -65,7 +65,7 @@ function stepHeld(dt){const{p,L}=G,k=G.over||G.zene?{}:key;for(const q of['inv',
  beweg(p,L,dt);
  // Sicherer Boden, Grube, Arena
  if(p.on&&!p.pf&&topY(L,colX(p.x-14))!=null&&topY(L,colX(p.x+14))!=null&&topY(L,colX(p.x))===p.y&&!L.hz.some(h=>abs(h.x+8-p.x)<44)){p.sx=p.x;p.sy=p.y}
- if(p.y>-(L.minH-3)*T||grube(L,p)){FX.plopp();teil(p.x,p.y-10,24,TH[L.th].lava?FEU:BLAU,170);p.hp=max(0,p.hp-(G.demo?0:1));hud();wackel(6);if(p.hp<=0)stirb();else{FX.aua();Object.assign(p,{x:p.sx,y:p.sy-2,vx:0,vy:0,inv:1.6,hi:0,wi:0})}}
+ if(p.y>-(L.minH-3)*T||grube(L,p)){FX.plopp();teil(p.x,p.y-10,24,TH[L.th].lava?FEU:BLAU,170);p.hp=max(0,p.hp-(G.demo?0:1));hud();wackel(6);if(p.hp<=0)stirb();if(p.hp>0){FX.aua();Object.assign(p,{x:p.sx,y:p.sy-2,vx:0,vy:0,inv:1.6,hi:0,wi:0})}}
  if(p.on&&abs(p.vx)>20){const o=p.ph;p.ph+=abs(p.vx)*dt*.14;if(floor(o/PI)!==floor(p.ph/PI)&&vol){FX.schritt();if(abs(p.vx)>110)teil(p.x-p.d*6,p.y,1,STAUB,30,60,.3)}}}
 const grube=(L,p)=>{if(topY(L,colX(p.x))!=null)return false;let a=colX(p.x),b=a;while(L.h[a]==null&&a>0)a--;while(L.h[b]==null&&b<L.h.length)b++;return p.y>-min(L.h[a]??3,L.h[b]??3)*T+46};
 function beweg(p,L,dt){const alt=p.y,nx=p.x+p.vx*dt,s=sign(p.vx);if(s&&wand(L,nx+s*8,p.y)){const c=p.vx;p.vx=0;p.x=clamp(p.x,-1e9,1e9);if(abs(c)>300)wackel(3)}else p.x=nx;p.x=clamp(p.x,8,L.end-8);if(G.sperr)p.x=clamp(p.x,L.arena[0]+8,L.arena[1]-8);

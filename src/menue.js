@@ -41,7 +41,7 @@ document.addEventListener('touchmove',e=>{if(e.cancelable&&(e.touches.length>1||
 for(const[i,k]of[['bl','links'],['br','rechts'],['bj','sprung'],['bs','schwert'],['bk','schild'],['bw','wirbel'],['ba','armbrust'],['bb','wurf'],['bp','pferd'],['bu','mut'],['pb','pause']])$(i).innerHTML=svg(IC[k],3);muteUi();
 let lt=0,acc=0;function bild(t){requestAnimationFrame(bild);acc+=min(.1,(t-lt)/1000||0);lt=t;let n=0;while(acc>=1/60){acc-=1/60;if(mode==='play')step(1/60);else if(mode!=='pause')time+=1/60;if(++n>6){acc=0;break}}if(mode==='title'||mode==='play'||mode==='pause'||mode==='end'){if(mode==='title'){cam.x=(sin(time*.05-1.5)+1)*300;cam.y=-48-VH*.74;G.p.x=cam.x+VW*.5;G.p.y=boden(G.L,G.p.x,-400,2)?.y??-48;G.p.inv=0;const v=cos(time*.05-1.5);G.p.d=v<0?-1:1;G.p.on=1;G.p.vx=G.p.d*90;G.p.ph+=.16}draw();if(mode==='play')hudBild()}musik()}
 size();addEventListener('resize',size);if(matchMedia('(pointer:coarse)').matches)useTouch=true;heim();show('title');requestAnimationFrame(bild);
-window.ritter={get G(){return G},S,key,step,start,show,draw,cam,LV,schaden,HELME,BO,etappe,bau,modusStart,get mode(){return mode},set zeit(v){time=v}};
+window.ritter={get G(){return G},S,key,step,start,show,draw,cam,LV,schaden,helmBild,HELME,BO,etappe,bau,modusStart,get mode(){return mode},set zeit(v){time=v}};
 }
 </script>
 </body>
