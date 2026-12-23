@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Ritter-Rabauke</title>
+<meta name="description" content="Ein Pixel-Abenteuer: Der Ritter-Rabauke kämpft sich mit Schwert und Schild durch Dorf, Wald und Burg.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-title" content="Ritter">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2b1b34">
+<!--ICON-->
+<style>
+/* Schrift Jersey 10, SIL Open Font License 1.1, siehe ../OFL.txt */
+/*FONT*/
+:root{color-scheme:light;--ink:#2b1b34;--perg:#f8ecca;--sand:#dcc08a;--rot:#cf4636;--gold:#f2b93b;--blau:#3d63ad;
+--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0;touch-action:pan-x pan-y}
+html,body{height:100%;margin:0;overflow:hidden;background:#7cc4ec}
+body{font:22px/1.25 "Jersey 10","Courier New",monospace;color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#c{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
+#c,#pad,#pad *,#hud,#hud *{touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:0;min-height:44px}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+[hidden]{display:none!important}
+svg{shape-rendering:crispEdges;display:block}
+h1,h2,h3{margin:0;line-height:1;font-weight:400;text-wrap:balance}p{margin:0}
+.big{background:var(--rot);color:#fff6e0;padding:9px 24px 13px;font-size:28px;box-shadow:inset 0 -5px 0 #96291f,inset 0 4px 0 #ec7a62,0 0 0 4px var(--ink)}
+.big:active{box-shadow:inset 0 4px 0 #96291f,0 0 0 4px var(--ink)}
+.alt{background:var(--perg);color:var(--ink);box-shadow:inset 0 -5px 0 var(--sand),inset 0 4px 0 #fffbef,0 0 0 4px var(--ink)}
+.kontur{color:#fff;text-shadow:2px 2px 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink),2px 0 0 var(--ink),0 2px 0 var(--ink)}
+#hud{position:fixed;left:calc(14px + var(--l));right:calc(14px + var(--r));top:calc(12px + var(--t));display:flex;gap:14px;align-items:center;pointer-events:none}
+#hud span{display:flex;gap:4px;align-items:center}
+#num{font-size:32px;font-weight:400}
+#hud button{pointer-events:auto;flex:none;width:46px;height:46px;background:var(--perg);box-shadow:inset 0 -4px 0 var(--sand),0 0 0 3px var(--ink);display:grid;place-items:center;padding:0}
+#way{flex:1;height:10px;background:#fff9;box-shadow:0 0 0 3px var(--ink);min-width:20px}#way i{display:block;height:100%;width:0;background:var(--rot)}
+#mut{width:64px;height:14px;box-shadow:0 0 0 3px var(--ink);background:linear-gradient(90deg,var(--gold) var(--u,0%),#fff7 var(--u,0%))}
+#mut.voll{box-shadow:0 0 0 3px var(--ink),0 0 0 6px #fff}
+#boss{position:fixed;left:14%;right:14%;top:calc(68px + var(--t));text-align:center;font-size:28px;pointer-events:none}
+#boss div{height:20px;background:#4a2a44;box-shadow:0 0 0 3px var(--gold),0 0 0 6px var(--ink);margin-top:6px;position:relative}
+#boss i{display:block;height:100%;background:linear-gradient(180deg,#ff8a6a 25%,#d8382c 25% 75%,#96201f 75%);transition:width .12s}
+#boss b{position:absolute;top:0;bottom:0;width:4px;background:var(--gold)}
+#toast{position:fixed;left:50%;top:calc(130px + var(--t));transform:translateX(-50%);width:max-content;max-width:min(88vw,540px);background:var(--perg);box-shadow:0 0 0 4px var(--ink);padding:8px 18px;text-align:center;pointer-events:none}
+#ruf{position:fixed;left:0;right:0;top:20%;text-align:center;pointer-events:none;color:var(--gold);font-size:clamp(58px,12vw,120px);line-height:.95;text-shadow:0 5px 0 #a8641c,5px 0 0 var(--ink),-5px 0 0 var(--ink),0 -5px 0 var(--ink),5px 10px 0 var(--ink),-5px 10px 0 var(--ink),0 10px 0 var(--ink);animation:pop .35s steps(6)}
+#ruf small{display:block;margin-top:16px;font-size:clamp(24px,4.2vw,40px);color:#fff;text-shadow:0 3px 0 var(--ink),3px 0 0 var(--ink),-3px 0 0 var(--ink),0 -3px 0 var(--ink)}
+@keyframes pop{0%{transform:scale(.1)}65%{transform:scale(1.15)}100%{transform:none}}
+#pad{position:fixed;left:0;right:0;bottom:calc(16px + var(--b));height:250px;pointer-events:none;--k:68px}
+#pad button{pointer-events:auto;background:#f8eccacc;box-shadow:inset 0 -5px 0 #dcc08acc,0 0 0 3px var(--ink);display:grid;place-items:center;padding:0;width:var(--k);height:var(--k)}
+#pad button.on{background:var(--gold)}#pad .leer{opacity:.4}
+#move{position:absolute;left:calc(12px + var(--l));bottom:0;display:flex;gap:10px;padding:4px;pointer-events:auto}#move button{pointer-events:none!important}
+#act{position:absolute;right:calc(14px + var(--r));bottom:4px;display:flex;flex-wrap:wrap-reverse;flex-direction:row-reverse;gap:11px;width:calc(var(--k)*3 + 22px)}
+#pad #bu{background:linear-gradient(0deg,var(--gold) var(--u,0%),#f8ecca99 var(--u,0%))}#pad #bu.voll{box-shadow:inset 0 -5px 0 #b87a1c,0 0 0 3px var(--ink),0 0 0 6px #fff}
+@media(max-width:480px),(max-height:420px){#pad{--k:58px}}
+@media(min-width:700px) and (min-height:600px){#pad{--k:98px;height:360px}#pad svg{scale:1.4}}
+.scr{position:fixed;inset:0;overflow:auto;padding:calc(20px + var(--t)) calc(16px + var(--r)) calc(24px + var(--b)) calc(16px + var(--l));display:flex;flex-direction:column;align-items:center}
+.voll2{background:#ecd9a8 repeating-linear-gradient(0deg,#0000 0 28px,#dcc08a55 28px 32px)}
+.dim{background:#2b1b34aa}
+#title{gap:22px;padding-top:max(calc(20px + var(--t)),8vh);text-align:center}
+h1{font-size:clamp(64px,13vw,124px);color:var(--perg);text-shadow:0 4px 0 var(--sand),0 8px 0 var(--rot),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 -4px 0 var(--ink),4px 12px 0 var(--ink),-4px 12px 0 var(--ink),0 12px 0 var(--ink)}
+h2{font-size:clamp(38px,7vw,58px)}
+.row{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;align-items:center}
+#title .big{font-size:36px;padding:10px 34px 15px}
+#keys{margin-top:auto;background:var(--perg);box-shadow:0 0 0 4px var(--ink);padding:9px 16px}
+.kb{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center}.kb span{display:flex;gap:6px;align-items:center}
+kbd{font:inherit;line-height:1;background:#fffbef;padding:3px 9px 6px;box-shadow:inset 0 -4px 0 var(--sand),0 0 0 3px var(--ink)}
+.top{width:100%;max-width:980px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.purse{display:flex;gap:8px;align-items:center;font-size:34px}
+.grid{width:100%;max-width:980px;display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));padding:4px}
+.lv{padding:0;text-align:left;box-shadow:0 0 0 4px var(--ink);background:var(--perg);font-size:27px;line-height:1.1;display:block}
+.lv img{display:block;width:100%;aspect-ratio:290/140;object-fit:cover;image-rendering:pixelated;border-bottom:4px solid var(--ink)}
+.lv:disabled{cursor:default}.lv:disabled img{filter:grayscale(.8) brightness(.5)}
+.lv .cap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px 11px}.lv .st{display:flex;gap:4px;flex:none}
+.up{background:var(--perg);box-shadow:0 0 0 4px var(--ink);padding:14px;display:grid;grid-template-columns:54px minmax(0,1fr);gap:4px 14px;align-content:start}
+.up h3{font-size:28px;line-height:1.1}.up p{font-size:21px;line-height:1.15;margin:3px 0 10px}
+.buy{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-top:auto}.up{grid-template-rows:1fr auto}
+.pips{display:flex;gap:5px}.pips i{width:16px;height:16px;box-shadow:inset 0 0 0 3px var(--ink)}.pips i.y{background:var(--rot)}
+.buy button{font-size:24px;padding:5px 14px 9px;display:flex;gap:7px;align-items:center}
+button.big:disabled{opacity:.5;cursor:default}
+.box{background:var(--perg);box-shadow:0 0 0 5px var(--ink);padding:26px 22px;width:min(100%,440px);text-align:center;display:grid;gap:18px;justify-items:center;margin:auto}
+.box ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;text-align:left}.box li{display:flex;gap:10px;align-items:center}
+@media(hover:hover){.lv:not(:disabled):hover{box-shadow:0 0 0 4px var(--ink),0 0 0 9px var(--rot)}.big:not(:disabled):hover{filter:brightness(1.07)}}
+@media(max-width:560px){#hud{gap:9px}#way{display:none}#hud #mute{margin-left:auto}}
+@media(max-height:480px){#title{padding-top:12px;gap:14px}h1{font-size:62px}#title .big{font-size:28px;padding:6px 24px 10px}#keys{display:none}#toast{top:calc(66px + var(--t))}#boss{top:calc(54px + var(--t));font-size:22px}#boss div{height:14px}#boss:not([hidden])~#toast{top:calc(112px + var(--t))}#ruf{font-size:58px}}
+@media(prefers-reduced-motion:reduce){#ruf{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Spielfeld"></canvas>
+<div id="hud" hidden><span id="hp" aria-label="Herzen"></span><span><span id="mi"></span><b id="num" class="kontur">0</b></span><i id="mut" aria-label="Heldenmut"></i><div id="way"><i></i></div><button id="mute" aria-label="Ton an oder aus"></button><button id="pb" aria-label="Pause"></button></div>
+<div id="boss" class="kontur" hidden><span></span><div><i></i></div></div>
+<div id="ruf" hidden></div>
+<div id="toast" role="status" hidden></div>
+<div id="pad" hidden><div id="move"><button id="bl" tabindex="-1" aria-label="Links"></button><button id="br" tabindex="-1" aria-label="Rechts"></button></div><div id="act"><button id="bj" aria-label="Springen"></button><button id="bs" aria-label="Schwert"></button><button id="bk" aria-label="Schild"></button><button id="bw" aria-label="Schwertwirbel"></button><button id="ba" aria-label="Armbrust"></button><button id="bb" aria-label="Schildwurf"></button><button id="bu" aria-label="Riesenschwert"></button><button id="bp" aria-label="Lanzenritt"></button></div></div>
+<section id="title" class="scr"><h1>Ritter-Rabauke</h1><div class="row"><button class="big" data-go="map">Ins Abenteuer</button><button class="big alt" data-go="shop">Schmiede</button></div><div id="keys" class="kb"></div></section>
+<section id="map" class="scr voll2" hidden><div class="top"><h2>Wohin, edler Ritter?</h2><span class="purse"></span><span class="row"><button class="big alt" data-go="shop">Schmiede</button><button class="big alt" data-go="title">Menü</button></span></div><div class="grid" id="lvs"></div></section>
+<section id="shop" class="scr voll2" hidden><div class="top"><h2>Schmiede</h2><span class="purse"></span><span class="row"><button class="big" data-go="map">Zur Karte</button><button class="big alt" data-go="title">Menü</button></span></div><div class="grid" id="ups"></div></section>
+<section id="dlg" class="scr dim" hidden><div class="box" id="box" role="dialog" aria-modal="true"></div></section>
+<script>
