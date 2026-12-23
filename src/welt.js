@@ -9,11 +9,11 @@ const TH={
 const LV=[
  {n:'Dorfwiese',th:'dorf',txt:'Kobolde haben die Königskrone geklaut!',d:'f14 c f8 s.6 c u1 f7 o k.6 g3 f8 c s.4 K.8 u2 f6 c k.5 d2 f9 p2,3,4 C.8 g3 f10 a.7 c X.2 u1 f7 c h.5 f9 k.3 s.7 c g4 f8 t.5 c K.85 u2 f7 p1,3,4 k.6 d1 f8 c X.3 X.4 C.6 g3 f9 a.75 s.4 c d1 f14 c'},
  {n:'Räuberwald',th:'wald',txt:'Im Wald lauern die Räuber.',d:'f12 c f8 v.7 c g3 f7 k.6 c u2 f7 a.6 X.2 d2 m7 f8 c s.3 s.7 K.9 u1 f8 p2,3,3 p5,5,3 C.8 g4 f8 v.3 v.8 c d1 f9 k.3 k.7 h.9 T.95 u4 f8 c a.5 d2 g3 f7 r.6 c K.9 M5 u1 f8 t.5 c f7 a.6 k.3 X.8 g4 f9 v.4 r.7 c u1 f6 C.5 d1 m7 f8 s.3 s.6 c f12 c'},
- {n:'Vor dem Burgtor',th:'burg',txt:'Der Schwarze Ritter bewacht die Burg.',boss:'R',bn:'Der Schwarze Ritter',d:'f12 c f9 r.7 c u2 f7 a.6 X.2 g3 f9 k.3 k.6 A.8 c K.95 u1 f8 p1,3,3 p4,5,3 C.7 d1 m7 f9 r.4 a.8 c h.6 t.2 f7 c X.4 X.55 u2 f7 a.5 d3 f8 c K.3 h.5 h.7 f4 B'},
+ {n:'Vor dem Burgtor',th:'burg',txt:'Der Schwarze Ritter bewacht die Burg.',boss:'R',bn:'Der Schwarze Ritter',d:'f12 c f9 r.7 c u2 f7 a.6 X.2 g3 f9 k.3 k.6 A.8 c K.95 u1 f8 p1,3,3 p4,5,3 C.7 d1 m7 f9 r.4 a.8 c h.6 t.2 f7 c X.4 X.55 u2 f7 a.5 d3 f8 c K.3 h.5 h.7 f6 K.5 B'},
  {n:'Das Verlies',th:'verlies',txt:'Dunkel, feucht und voller Skelette.',d:'f12 c f8 z.6 c g3 f8 t.3 z.7 c u1 f8 A.4 A.8 c K.95 d1 f9 v.3 v.6 c M5 u2 f8 p1,3,3 p4,5,4 C.8 z.4 d2 f10 t.2 F.45 F.7 c g4 f8 r.6 c K.9 m8 f8 z.3 z.7 h.5 X.9 u2 f8 A.5 v.7 c d2 f9 t.25 r.6 a.9 c g3 f7 C.5 X.3 c f12 c'},
  {n:'Über den Dächern',th:'dach',txt:'Spring von Dach zu Dach!',d:'f12 c g3 f7 v.6 c g4 f6 a.6 c u2 g3 f7 k.4 k.8 K.9 m8 f6 c a.6 T.9 u4 f6 C.6 r.5 d2 g4 f7 v.2 v.7 c g3 u1 f6 z.6 c h.4 M5 u2 f7 a.7 K.4 c d3 g4 f8 p2,3,4 k.3 r.7 c m8 f6 v.5 X.4 c g3 f6 a.4 a.8 C.6 d1 g4 f12 c'},
- {n:'Drachenpfad',th:'pfad',txt:'Heiß! Der Weg zum Drachen.',d:'f12 c f8 r.7 c F.3 g3 f8 z.3 z.7 c K.95 u2 f7 a.6 A.3 m8 f7 v.3 v.6 v.9 c d1 g4 f8 r.4 r.8 C.95 u1 f8 t.2 F.45 F.7 c M5 u2 f8 k.2 k.5 a.9 K.7 h.4 d2 g4 f7 A.3 A.7 c m8 f8 r.5 z.8 T.95 u4 f7 c v.4 a.7 C.9 d3 g4 f9 r.3 r.6 a.9 c h.5 f12 c'},
- {n:'Der Drachenturm',th:'pfad',txt:'Hol die Königskrone zurück!',boss:'D',bn:'Funkenschreck, der Drache',d:'f12 c f8 z.4 r.8 c g3 f8 a.6 F.3 K.9 m8 f8 c k.3 k.5 r.8 C.95 h.6 u1 f8 A.3 A.7 X.9 c d1 f8 K.3 h.5 h.7 f4 B'}];
+ {n:'Drachenpfad',th:'pfad',txt:'Heiß! Der Weg zum Drachen.',d:'f12 c f8 r.7 c F.3 g3 f8 z.3 z.7 c K.95 u2 f7 a.6 A.3 m8 f7 v.3 v.6 v.9 c d1 g4 f8 r.4 r.8 C.95 u1 f8 t.2 F.45 F.7 c M5 u2 f8 k.2 k.5 a.9 K.7 h.4 d2 g4 f12 A.25 A.85 c m8 f8 r.5 z.8 T.95 u4 f7 c v.4 a.7 C.9 d3 g4 f9 r.3 r.6 a.9 c h.5 f12 c'},
+ {n:'Der Drachenturm',th:'pfad',txt:'Hol die Königskrone zurück!',boss:'D',bn:'Funkenschreck, der Drache',d:'f12 c f8 z.4 r.8 c g3 f8 a.6 F.3 K.9 m8 f8 c k.3 k.5 r.8 C.95 h.6 u1 f8 A.3 A.7 X.9 c d1 f8 K.3 h.5 h.7 f6 K.5 B'}];
 
 /* ---------- Level bauen ---------- */
 const topY=(L,c)=>{const h=L.h[c];return h==null?null:-h*T},colX=x=>floor(x/T);
