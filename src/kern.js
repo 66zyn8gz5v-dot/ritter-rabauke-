@@ -22,7 +22,7 @@ const IC={links:['....nn','...nnn','..nnnn','.nnnnn','..nnnn','...nnn','....nn']
  schwert:['.........nn','........nWn','.......nWn.','......nWn..','.....nWn...','n...nWn....','nn.nWn.....','.nnnn......','..nnn......','.nn.nn.....','nn...n.....'],schild:['nnnnnnnnn','nbbbybbbn','nbbbybbbn','nyyyyyyyn','nbbbybbdn','nbbbybbdn','.nbbybdn.','..nbydn..','...nnn...'],
  wirbel:['..nnnnn...','.n.....n..','n..nnn..n.','n.n...n.n.','n.n.n.n.n.','n.n.nnn.n.','n..n...n..','.n...nn...','..nnn.....'],armbrust:['...nn.....','..n..n....','.n....n...','n......n..','nnnnnnnnnn','n......n..','.n....n...','..n..n....','...nn.....'],
  wurf:['..nnnn...','.nbbyyn..','nbbbyyyn.','nbbbyyyn.','.nbbyyn.n','..nnnn..n','.......nn','..n...nn.','...nnnn..'],pferd:['......n.n.','.....nWWn.','....nWWnWn','n..nWWWWWn','nWnWWWn.n.','nWWWWWn...','.nWWWWn...','.nWnnWn...','.nWn.nWn..','.nn...nn..'],mut:['....n....','...nyn...','...nyn...','...nyn...','...nyn...','...nyn...','.nnnynnn.','.nyyyyyn.','.nnntnnn.','...ntn...','...nnn...'],
- ton:['...n....','..nn..n.','nnnn...n','nnnn.n.n','nnnn...n','..nn..n.','...n....'],stumm:['...n....','..nn....','nnnnn..n','nnnn.nn.','nnnn.nn.','..nnn..n','...n....'],pause:['nn..nn','nn..nn','nn..nn','nn..nn','nn..nn','nn..nn'],herz:HERZ(1),stiefel:['.nnnn...','.nttn...','.nttn...','.nttn...','.ntttnn.','.ntttttn','.nuuuuun','.nnnnnnn'],magnet:['nnn..nnn','nrn..nrn','nWn..nWn','nrn..nrn','nrrnnrrn','.nrrrrn.','..nnnn..']};
+ ton:['...n....','..nn..n.','nnnn...n','nnnn.n.n','nnnn...n','..nn..n.','...n....'],stumm:['...n....','..nn....','nnnnn..n','nnnn.nn.','nnnn.nn.','..nnn..n','...n....'],pause:['nn..nn','nn..nn','nn..nn','nn..nn','nn..nn','nn..nn'],herz:HERZ(1),stiefel:['.nnnn...','.nttn...','.nttn...','.nttn...','.ntttnn.','.ntttttn','.nuuuuun','.nnnnnnn'],freund:['.n..n.....','.nn.nn....','.nrrrrn...','nrrWnrrnn.','nrrnnrrrrn','.nrrrrnnn.','nyrrrn....','nyyrrn..n.','.nrrrrnnrn','..nnnnrrn.'],magnet:['nnn..nnn','nrn..nrn','nWn..nWn','nrn..nrn','nrrnnrrn','.nrrrrn.','..nnnn..']};
 const muenzB=[art(MUENZE),art(['..nnn..','.nyycn.','nyWyycn','nyyccn'.padEnd(7,'n'),'nyyccnn','nyyyycn','.nyycn.','..nnn..']),art(['.nn.','nyyn','nWyn','nyyn','nyyn','nyyn','nycn','.nn.'])],herzB=art(HERZ(1));
 // Der Rabauke aus dem Eis-Spiel: Koerper mit Augen, darueber der Ritterhelm
 const KOERPER=a=>art(['.....ppoo'+a+'oooooooo'+a+'....'.slice(1),'.....ppoo'+a+'oooooooo'+a+'...',...Array(8).fill('.....ppoooooooooooooo....')]);
@@ -47,7 +47,7 @@ const HELME={
  schatten:{n:'Schattenhelm',l:'geh3',b:faerb({m:'x',M:'k',s:'k',y:'r',c:'R'}),f:['#cf4636','#16141c'],t:'Dein Schatten schlägt jeden Schwerthieb noch einmal mit.'}};
 
 /* ---------- Spielstand ---------- */
-let S={mu:0,up:{},done:{},helm:'eisen',mute:false,quiet:false,key:{},zeit:{},rek:{}};
+let S={mu:0,up:{},done:{},helm:'eisen',mute:false,quiet:false,key:{},zeit:{},rek:{},geist:{}};
 try{const o=JSON.parse(localStorage.getItem('ritter-rabauke')||'null');if(o)S={...S,...o}}catch(e){}
 const save=()=>{try{localStorage.setItem('ritter-rabauke',JSON.stringify(S))}catch(e){}},U=k=>S.up[k]||0,maxHp=()=>4+U('herz');
 const UP=[
@@ -58,6 +58,7 @@ const UP=[
  {k:'wurf',i:'wurf',n:'Schildwurf',d:'Taste F. Dein Schild fliegt wie ein Bumerang und kommt zurück. Stufe 2: weiter und stärker.',c:[90,180]},
  {k:'stiefel',i:'stiefel',n:'Federstiefel',d:'Du kannst in der Luft noch einmal springen.',c:[120]},
  {k:'magnet',i:'magnet',n:'Münzmagnet',d:'Münzen fliegen von allein zu dir.',c:[45,100]},
+ {k:'freund',i:'freund',n:'Flämmchen',d:'Ein Babydrache fliegt mit und spuckt Feuer auf Gegner. Stufe 2 schießt schneller. Stufe 3 lässt beim Riesenschwert Feuer regnen.',c:[150,260,420],w:()=>S.done.moorB,z:'Besiege zuerst Blubberbert im Nebelmoor.'},
  {k:'pferd',i:'pferd',n:'Lanzenritt',d:'Taste C. Du steigst auf ein fliegendes Pferd und rammst mit der langen Lanze alles um. Steuere mit Springen nach oben. Stufe 2: länger und schneller bereit.',c:[260,420],w:()=>S.done.turB,z:'Besiege zuerst Sir Blech beim Turnier.'}];
 
 /* ---------- Ton ---------- */
