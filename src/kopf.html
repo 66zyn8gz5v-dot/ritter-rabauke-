@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Ritter-Rabauke</title>
+<meta name="claude:search" content="Buntes Pixel-Jump'n'Run im Mittelalter für Handy und Computer. Der Ritter-Rabauke läuft, springt, kämpft mit Schwert und Schild, reitet mit der Lanze auf einem fliegenden Pferd und besiegt Bosse bis zum Drachen. Mit Schmiede, Helmen, Zeitrennen, endlosem Feldzug und Bossturnier.">
 <meta name="description" content="Ein Pixel-Abenteuer: Der Ritter-Rabauke kämpft sich mit Schwert und Schild durch Dorf, Wald und Burg.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-title" content="Ritter">
@@ -74,6 +75,7 @@ kbd{font:inherit;line-height:1;background:#fffbef;padding:3px 9px 6px;box-shadow
 .up{background:var(--perg);box-shadow:0 0 0 4px var(--ink);padding:14px;display:grid;grid-template-columns:54px minmax(0,1fr);gap:4px 14px;align-content:start}
 .up h3{font-size:28px;line-height:1.1}.up p{font-size:21px;line-height:1.15;margin:3px 0 10px}
 .buy{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-top:auto}.up{grid-template-rows:1fr auto}
+#uhr{font-size:30px;flex:none}#modi{width:100%;max-width:980px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:22px;padding:0 4px}#modi .big{font-size:24px;padding:6px 16px 10px}.grid h3{grid-column:1/-1;font-size:36px;margin-top:10px}.lv img{background:#33283f}.bo{font-style:normal;background:var(--rot);color:#fff6e0;padding:0 8px 3px}.hb{width:60px;image-rendering:pixelated}.hb.zu{filter:brightness(0) opacity(.45)}
 .pips{display:flex;gap:5px}.pips i{width:16px;height:16px;box-shadow:inset 0 0 0 3px var(--ink)}.pips i.y{background:var(--rot)}
 .buy button{font-size:24px;padding:5px 14px 9px;display:flex;gap:7px;align-items:center}
 button.big:disabled{opacity:.5;cursor:default}
@@ -87,13 +89,14 @@ button.big:disabled{opacity:.5;cursor:default}
 </head>
 <body>
 <canvas id="c" aria-label="Spielfeld"></canvas>
-<div id="hud" hidden><span id="hp" aria-label="Herzen"></span><span><span id="mi"></span><b id="num" class="kontur">0</b></span><i id="mut" aria-label="Heldenmut"></i><div id="way"><i></i></div><button id="mute" aria-label="Ton an oder aus"></button><button id="pb" aria-label="Pause"></button></div>
+<div id="hud" hidden><span id="hp" aria-label="Herzen"></span><span><span id="mi"></span><b id="num" class="kontur">0</b></span><i id="mut" aria-label="Heldenmut"></i><div id="way"><i></i></div><b id="uhr" class="kontur" hidden></b><button id="mute" aria-label="Ton an oder aus"></button><button id="pb" aria-label="Pause"></button></div>
 <div id="boss" class="kontur" hidden><span></span><div><i></i></div></div>
 <div id="ruf" hidden></div>
 <div id="toast" role="status" hidden></div>
 <div id="pad" hidden><div id="move"><button id="bl" tabindex="-1" aria-label="Links"></button><button id="br" tabindex="-1" aria-label="Rechts"></button></div><div id="act"><button id="bj" aria-label="Springen"></button><button id="bs" aria-label="Schwert"></button><button id="bk" aria-label="Schild"></button><button id="bw" aria-label="Schwertwirbel"></button><button id="ba" aria-label="Armbrust"></button><button id="bb" aria-label="Schildwurf"></button><button id="bu" aria-label="Riesenschwert"></button><button id="bp" aria-label="Lanzenritt"></button></div></div>
-<section id="title" class="scr"><h1>Ritter-Rabauke</h1><div class="row"><button class="big" data-go="map">Ins Abenteuer</button><button class="big alt" data-go="shop">Schmiede</button></div><div id="keys" class="kb"></div></section>
-<section id="map" class="scr voll2" hidden><div class="top"><h2>Wohin, edler Ritter?</h2><span class="purse"></span><span class="row"><button class="big alt" data-go="shop">Schmiede</button><button class="big alt" data-go="title">Menü</button></span></div><div class="grid" id="lvs"></div></section>
+<section id="title" class="scr"><h1>Ritter-Rabauke</h1><div class="row"><button class="big" data-go="map">Ins Abenteuer</button><button class="big alt" data-go="shop">Schmiede</button><button class="big alt" data-go="kammer">Rüstkammer</button></div><div id="keys" class="kb"></div></section>
+<section id="map" class="scr voll2" hidden><div class="top"><h2 id="mapkopf">Wohin, edler Ritter?</h2><span class="purse"></span><span class="row"><button class="big alt" data-go="shop">Schmiede</button><button class="big alt" data-go="kammer">Rüstkammer</button><button class="big alt" data-go="title">Menü</button></span></div><div id="modi"></div><div class="grid" id="lvs"></div></section>
 <section id="shop" class="scr voll2" hidden><div class="top"><h2>Schmiede</h2><span class="purse"></span><span class="row"><button class="big" data-go="map">Zur Karte</button><button class="big alt" data-go="title">Menü</button></span></div><div class="grid" id="ups"></div></section>
+<section id="kammer" class="scr voll2" hidden><div class="top"><h2>Rüstkammer</h2><span class="purse"></span><span class="row"><button class="big" data-go="map">Zur Karte</button><button class="big alt" data-go="title">Menü</button></span></div><div class="grid" id="helme"></div></section>
 <section id="dlg" class="scr dim" hidden><div class="box" id="box" role="dialog" aria-modal="true"></div></section>
 <script>

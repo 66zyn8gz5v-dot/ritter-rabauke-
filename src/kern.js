@@ -30,13 +30,24 @@ const FACE=KOERPER('kk'),BLINK=KOERPER('pp');
 // Helme: 12 Farben-Zeichen werden je Helm ausgetauscht. M=hell, m=Glanz, s=Schatten, y=Zierband
 const HELM=['..........nnnnnnnn.......','........nnmmMMMMMMnn.....','......nnmmmMMMMMMMMMnn...','.....nmmmMMMMyyMMMMMMsn..','....nmmmMMMMMyyMMMMMMssn.','....nmmMMMMMMyyMMMMMMssn.','....nmmMMMMMMyyMMMMMMssn.','....nmmMMMMMMyyMMMMMMssn.','....nyyyyyyyyyyyyyyyyccn.','....nnnnnnnnnyynnnnnnnnn.','....nM.......yy.......sn.','....nM.......yy.......sn.','....nnnnnnnnnyynnnnnnnnn.','....nmMMnMnMMyyMMnMnMssn.','....nmMMnMnMMyyMMnMnMssn.','.....nmMMMMMMyyMMMMMssn..','......nnnnnnnnnnnnnnnn...'];
 const faerb=(m)=>art(HELM.map(r=>[...r].map(c=>m[c]||c).join('')));
+// l: Level, dessen Boss den Helm fallen laesst; z: Schmuck obendrauf
 const HELME={
  eisen:{n:'Eisenhelm',b:faerb({}),f:['#cf4636','#96291f'],t:'Dein treuer erster Helm.'},
- rabe:{n:'Rabenhelm',b:faerb({m:'X',M:'x',s:'k',y:'v',c:'v'}),f:['#7a5aa8','#33283f'],w:()=>S.done[2],t:'Du hast mehr Zeit für den perfekten Konter.',z:'Besiege den Schwarzen Ritter.'},
- drache:{n:'Drachenhelm',b:faerb({m:'y',M:'r',s:'R',y:'y',c:'c'}),f:['#f2b93b','#cf4636'],horn:1,w:()=>S.done[6],t:'Dein dritter Schwertschlag schießt eine Feuerwelle.',z:'Besiege den Drachen.'}};
+ kobold:{n:'Koboldkrone',l:'dorfB',b:faerb({m:'g',M:'g',s:'G'}),f:['#f2b93b','#c9822a'],z:'krone',t:'Besiegte Gegner lassen doppelt so viele Münzen fallen.'},
+ spinne:{n:'Spinnenhelm',l:'waldB',b:faerb({m:'X',M:'x',s:'k',y:'r',c:'R'}),f:['#cf4636','#33283f'],z:'augen',t:'Deine Armbrustbolzen fesseln Gegner mit Spinnweben.'},
+ schleim:{n:'Schleimhelm',l:'moorB',b:faerb({m:'W',M:'g',s:'G',y:'e',c:'g'}),f:['#7ad05a','#357538'],t:'Du kannst Gegnern auf den Kopf springen und prallst ab.'},
+ turnier:{n:'Turnierhelm',l:'turB',b:faerb({m:'W',M:'b',s:'d',y:'e',c:'M'}),f:['#f8ecca','#cf4636'],z:'fluegel',t:'Dein Lanzenritt dauert länger und lädt viel schneller.'},
+ rabe:{n:'Rabenhelm',l:'burgB',b:faerb({m:'X',M:'x',s:'k',y:'v',c:'v'}),f:['#7a5aa8','#33283f'],t:'Du hast mehr Zeit für den perfekten Konter.'},
+ knochen:{n:'Knochenhelm',l:'verB',b:faerb({m:'W',M:'e',s:'M',y:'s',c:'S'}),f:['#a98ad0','#7a5aa8'],z:'horn',t:'Einmal pro Level stehst du nach einem K.o. sofort wieder auf.'},
+ glut:{n:'Gluthelm',l:'schB',b:faerb({m:'S',M:'X',s:'x',y:'y',c:'r'}),f:['#ffa83a','#e8562a'],z:'glut',t:'Schwere Treffer tun nur halb so weh.'},
+ schwinge:{n:'Schwingenhelm',l:'dachB',b:faerb({m:'M',M:'s',s:'S',y:'b',c:'d'}),f:['#6f95dc','#3d63ad'],z:'fluegel',t:'Halte Springen gedrückt, um sanft zu gleiten.'},
+ geist:{n:'Geisterhelm',l:'him3',b:faerb({m:'W',M:'m',s:'b',y:'W',c:'M'}),f:['#e8eef4','#a9c4f0'],t:'Nach einem Treffer bist du doppelt so lange geschützt.'},
+ zauber:{n:'Sternenhelm',l:'himB',b:faerb({m:'V',M:'v',s:'x',y:'y',c:'c'}),f:['#f2b93b','#7a5aa8'],z:'hut',t:'Dein Heldenmut lädt sich ganz von allein auf.'},
+ drache:{n:'Drachenhelm',l:'pfadB',b:faerb({m:'y',M:'r',s:'R',y:'y',c:'c'}),f:['#f2b93b','#cf4636'],z:'horn',t:'Dein dritter Schwertschlag schießt eine Feuerwelle.'},
+ schatten:{n:'Schattenhelm',l:'geh3',b:faerb({m:'x',M:'k',s:'k',y:'r',c:'R'}),f:['#cf4636','#16141c'],t:'Dein Schatten schlägt jeden Schwerthieb noch einmal mit.'}};
 
 /* ---------- Spielstand ---------- */
-let S={mu:0,up:{},done:{},helm:'eisen',mute:false,quiet:false};
+let S={mu:0,up:{},done:{},helm:'eisen',mute:false,quiet:false,key:{},zeit:{},rek:{}};
 try{const o=JSON.parse(localStorage.getItem('ritter-rabauke')||'null');if(o)S={...S,...o}}catch(e){}
 const save=()=>{try{localStorage.setItem('ritter-rabauke',JSON.stringify(S))}catch(e){}},U=k=>S.up[k]||0,maxHp=()=>4+U('herz');
 const UP=[
@@ -47,7 +58,7 @@ const UP=[
  {k:'wurf',i:'wurf',n:'Schildwurf',d:'Taste F. Dein Schild fliegt wie ein Bumerang und kommt zurück. Stufe 2: weiter und stärker.',c:[90,180]},
  {k:'stiefel',i:'stiefel',n:'Federstiefel',d:'Du kannst in der Luft noch einmal springen.',c:[120]},
  {k:'magnet',i:'magnet',n:'Münzmagnet',d:'Münzen fliegen von allein zu dir.',c:[45,100]},
- {k:'pferd',i:'pferd',n:'Lanzenritt',d:'Taste C. Du steigst auf ein fliegendes Pferd und rammst mit der langen Lanze alles um. Steuere mit Springen nach oben. Stufe 2: länger und schneller bereit.',c:[260,420],w:()=>S.done[4],z:'Schaffe zuerst „Über den Dächern“.'}];
+ {k:'pferd',i:'pferd',n:'Lanzenritt',d:'Taste C. Du steigst auf ein fliegendes Pferd und rammst mit der langen Lanze alles um. Steuere mit Springen nach oben. Stufe 2: länger und schneller bereit.',c:[260,420],w:()=>S.done.turB,z:'Besiege zuerst Sir Blech beim Turnier.'}];
 
 /* ---------- Ton ---------- */
 let AC,MG,MU,NB,vol=1;
