@@ -5,4 +5,4 @@ k=l('kopf.html').replace('/*FONT*/',l('font.css').strip())
 i=os.path.join(S,'..','icon.png')
 if os.path.exists(i):
  b='data:image/png;base64,'+base64.b64encode(open(i,'rb').read()).decode();k=k.replace('<!--ICON-->','<link rel="icon" href="%s">\n<link rel="apple-touch-icon" href="%s">'%(b,b))
-open(os.path.join(S,'..','index.html'),'w',encoding='utf8').write(k+''.join(l(n) for n in('kern.js','level.js','welt.js','spiel.js','feinde.js','boss.js','bosse.js','malen.js','modi.js','menue.js')))
+open(os.path.join(S,'..','index.html'),'w',encoding='utf8').write(k+''.join(l(n) for n in('kern.js','symbole.js','level.js','welt.js','spiel.js','feinde.js','boss.js','bosse.js','malen.js','modi.js','menue.js')))

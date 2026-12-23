@@ -19,6 +19,6 @@ Ein buntes Pixel-Abenteuer im Mittelalter mit 40 Leveln in zehn Welten, zwölf B
 
 ## Bauen und Testen
 
-Die Teile liegen in `src/` (Level in `level.js`, dort steht auch die Legende), `python3 bauen.py` setzt daraus `index.html` zusammen. Tests in `tests/`: `lauf.js` spielt alle Level durch, `modi.js` prüft Helme und Spielmodi, `bild.js`, `bosse.js`, `taten.js` und `handy.js` machen Bilder.
+Die Teile liegen in `src/` (Level in `level.js`, dort steht auch die Legende), die Symbole der Knöpfe zeichnet `python3 symbole.py`, `python3 bauen.py` setzt daraus `index.html` zusammen. Tests in `tests/`: `lauf.js` spielt alle Level durch, `modi.js` prüft Helme und Spielmodi, `bild.js`, `bosse.js`, `taten.js` und `handy.js` machen Bilder.
 
 Schrift: Jersey 10, SIL Open Font License 1.1 (siehe `OFL.txt`).
