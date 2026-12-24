@@ -36,7 +36,7 @@ function kaputt(k){if(k.weg)return;k.weg=1;if(k.k==='truhe'){FX.truhe();muenzReg
 
 /* ---------- Der Ritter-Rabauke ---------- */
 const KD={wi:()=>U('wirbel')>1?1.1:1.9,ca:()=>.75,cb:()=>.5,cp:()=>(U('pferd')>1?11:16)*(S.helm==='turnier'?.55:1)},SW=()=>1+U('schwert')*.5;
-function stepHeld(dt){const{p,L}=G,k=G.over||G.zene?{}:key;for(const q of['inv','ca','cw','cp','cb','sq','kt','bg','ht'])p[q]=max(0,(p[q]||0)-dt);p.kl=max(0,(p.kl||0)-dt);
+function stepHeld(dt){umhangSpur(G.p);const{p,L}=G,k=G.over||G.zene?{}:key;for(const q of['inv','ca','cw','cp','cb','sq','kt','bg','ht'])p[q]=max(0,(p[q]||0)-dt);p.kl=max(0,(p.kl||0)-dt);
  if(p.dead){p.dead-=dt;p.vy+=700*dt;p.y+=p.vy*dt;p.x+=p.vx*dt;if(p.dead<=0)wieder();return}
  const druck={};for(const q of['j','s','w','a','b','u','p','k']){druck[q]=k[q]&&!p['o'+q];p['o'+q]=k[q]}
  if(druck.u&&p.um>=100&&!p.ri){p.ul=ULT;p.um=0;p.u0=new Set;p.u1=new Set;p.u2=new Set;p.hi=p.wi=0;p.vx=0;FX.ult();ruf('Riesenschwert!','',.9);$('toast').hidden=true}

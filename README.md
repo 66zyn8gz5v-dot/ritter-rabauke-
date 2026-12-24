@@ -22,3 +22,5 @@ Ein buntes Pixel-Abenteuer im Mittelalter mit 40 Leveln in zehn Welten, zwölf B
 Die Teile liegen in `src/` (Level in `level.js`, dort steht auch die Legende), die Symbole der Knöpfe zeichnet `python3 symbole.py`, `python3 bauen.py` setzt daraus `index.html` zusammen. Tests in `tests/`: `lauf.js` spielt alle Level durch, `modi.js` prüft Helme und Spielmodi, `bild.js`, `bosse.js`, `taten.js` und `handy.js` machen Bilder.
 
 Schrift: Jersey 10, SIL Open Font License 1.1 (siehe `OFL.txt`).
+
+Umhänge und die Bildergeschichte stehen in `src/hof.js`; `node tests/hof.js ORDNER` prüft beides und macht Bilder.
