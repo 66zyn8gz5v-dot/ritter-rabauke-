@@ -20,6 +20,7 @@ function knall(x,y){FX.wumms();wackel(6);teil(x,y-6,30,[...FEU,'#5d6a80'],220,60
 /* ---------- Weitere Gefahren, Schluessel, Saeulen ---------- */
 function stepMehr(L,p,dt,da){for(const q of L.pl)if(q.br){if(q.weg>0){q.weg+=dt;q.fa=0;if(q.weg>2.6){q.weg=0;q.wk=0}}else if(q.wk){q.wk+=dt;if(q.wk>.55){q.weg=.01;q.wk=0;FX.kiste();teil(q.x+q.w/2,q.y+4,14,['#9a7a58','#6a4a34'],90)}}else if(p.on&&p.y===q.y&&p.x+5>q.x&&p.x-5<q.x+q.w&&!p.ri)q.wk=.01}
  for(const h of L.hz){if(h.k==='walze'){const o=h.x;h.x=h.x0+sin(G.t*1.5+h.ph)*h.r;h.ro=(h.ro||0)+(h.x-o)*.1;if(da&&abs(h.x-p.x)<17&&p.y>h.y-19&&p.y<h.y+6)treff(h.x,1)}
+  else if(h.k==='springer'){const y=springY(h,G.t);if(da&&y!=null&&abs(h.x-p.x)<13&&y>p.y-32&&y<p.y+8)treff(h.x,.5,{rund:1})}
   else if(h.k==='falle'&&abs(h.x-p.x)<VW){h.t-=dt;if(h.t<0){h.t=2.3;L.sh.push({t:'pfeil',x:h.x-8,y:h.y-13,vx:-190,vy:0,l:2,n:.5});if(abs(h.x-p.x)<VW*.7)FX.pfeil()}}}
  if(L.key&&da&&!S.key[G.v.id]&&abs(L.key.x-p.x)<16&&abs(L.key.y-p.y)<28){S.key[G.v.id]=1;save();FX.truhe();FX.konter();teil(L.key.x,L.key.y-10,40,GOLD,170,0,.8,3);const n=Object.keys(S.key).length,z=LV.find(v=>v.key===n);ruf('Goldener Schlüssel!',z?'„'+z.n+'“ ist jetzt offen.':n+' von 10 gefunden',2.2)}
  for(const s of L.sl){const o=s.q;s.q+=dt;if(o<s.vor&&s.q>=s.vor){FX[s.blitz?'zauber':'feuer']();wackel(4);teil(s.x,s.y,12,s.c,160)}if(da&&s.q>s.vor&&s.q<s.vor+.4&&abs(p.x-s.x)<s.w+4&&p.y>s.y-s.h)treff(s.x,1,{schwer:1})}L.sl=L.sl.filter(s=>s.q<s.vor+.55)}

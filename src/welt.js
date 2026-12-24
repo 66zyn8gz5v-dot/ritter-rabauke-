@@ -12,7 +12,7 @@ const TH={
  himmel:{lied:'w',sky:['#5a5fc4','#8a7fdc','#c4a0e4','#f4bfd8','#ffe4cc'],o:'#e4e0f4',o2:'#ffffff',o3:'#a8a4d0',e:'#b9b4dc',e2:'#9a94c4',e3:'#d4d0ec',fl:'#ffffff',wolke:1,stein:1,deko:'himmel'}};
 /* ---------- Level bauen ---------- */
 const topY=(L,c)=>{const h=L.h[c];return h==null?null:-h*T},colX=x=>floor(x/T);
-function neu(k,x,y,o={}){const D={s:[2,20,14],k:[3,16,20],a:[2,16,22],v:[1,16,12],r:[6,18,26],z:[3,16,24],w:[4,24,16],q:[2,16,12],n:[3,18,20],b:[2,16,22],y:[3,16,24]}[k]||BO[k].m;return{k,x,y,hx:x,hy:y,d:-1,hp:D[0],mhp:D[0],w:D[1],h:D[2],vx:0,vy:0,t:hash(x)*1.5+.4,q:0,st:null,stun:0,f:0,ph:hash(x,3)*6,...o}}
+function neu(k,x,y,o={}){const D={s:[2,20,14],k:[3,16,20],a:[2,16,22],v:[1,16,12],r:[6,18,26],z:[3,16,24],w:[4,24,16],j:[8,26,34],q:[2,16,12],n:[3,18,20],b:[2,16,22],y:[3,16,24]}[k]||BO[k].m;return{k,x,y,hx:x,hy:y,d:-1,hp:D[0],mhp:D[0],w:D[1],h:D[2],vx:0,vy:0,t:hash(x)*1.5+.4,q:0,st:null,stun:0,f:0,ph:hash(x,3)*6,...o}}
 function bau(v){const L={th:v.th,sl:[],key:null,h:[],pl:[],mp:[],en:[],co:[],hz:[],kr:[],ck:[],he:[],sh:[],bo:[],ec:[],pt:[],we:[],n:0,ruf:[]};let H=3,a=0,n=0,lo=null;
  const at=f=>(a+f*n)*T,y=()=>-H*T,muenze=(x,yy)=>{L.co.push({x,y:yy});L.n++};
  for(const t of v.d.split(' ')){const k=t[0],q=t.slice(1).split(',').map(Number),x=at(q[0]||0);
@@ -21,9 +21,10 @@ function bau(v){const L={th:v.th,sl:[],key:null,h:[],pl:[],mp:[],en:[],co:[],hz:
   else if(k==='g'||k==='m'||k==='M'){const s=L.h.length;for(let j=0;j<q[0];j++)L.h.push(null);const x0=s*T,w=q[0]*T;if(k==='g')for(let j=0;j<3;j++)muenze(x0+w*(j+.5)/3,-H*T-(j===1?46:36));else L.mp.push(k==='m'?{x:x0+w/2,y:-H*T+2,w:44,ax:w/2-26,ay:0,t:0}:{x:x0+w/2,y:-H*T-14,w:44,ax:0,ay:28,t:0})}
   else if(k==='p'){const p={x:(a+q[0])*T,y:-(H+q[1])*T,w:q[2]*T};L.pl.push(p);for(let j=0;j<q[2];j++)muenze(p.x+j*T+8,p.y-12)}
   else if(k==='c')for(let j=1;j<n;j+=2)muenze((a+j)*T+8,y()-12);
-  else if('skavrzwqnby'.includes(k)){const e=neu(k,x,y()-({v:46,q:78,n:14,y:22}[k]||0));e.hp=e.mhp=e.hp*(1+(v.w||0)*.1);L.en.push(e)}
+  else if('skavrzwqnbyj'.includes(k)){const e=neu(k,x,y()-({v:46,q:78,n:14,y:22}[k]||0));e.hp=e.mhp=e.hp*(1+(v.w||0)*.1);L.en.push(e)}
   else if(k==='G'){const s=L.h.length;const m=max(1,round((q[0]-3)/6));for(let j=0;j<3+6*m;j++)L.h.push(null);for(let j=0;j<m;j++){L.pl.push({x:(s+3+j*6)*T,y:-H*T,w:3*T,br:1});for(const u of[.5,2.5])muenze((s+3+j*6+u)*T,-H*T-12)}}
   else if(k==='l')L.pl.push({x:(a+q[0])*T,y:-(H+q[1])*T,w:q[2]*T,br:1});
+  else if(k==='L'){const s=L.h.length;let j=s;while(j>0&&L.h[j-1]==null)j--;if(j<s)L.hz.push({k:'springer',x:(j+(s-j)*(q[0]||.5))*T,y:y()+34,ph:hash(j)*2.6})}
   else if(k==='S')L.key={x,y:-(H+q[1])*T};
   else if(k==='P')L.hz.push({k:'walze',x,y:y(),x0:x,ph:hash(x)*6,r:min(40,n*T*.22)});
   else if(k==='o'){L.hz.push({k:'falle',x,y:y(),t:hash(x)*2+1})}
@@ -87,6 +88,7 @@ const flamme=(x,y,s,n=0)=>{for(let j=0;j<s*2.4;j++){const u=j/(s*2.4),w=s*(1-u)*
 function drawBoden(L,ox,oy){const t=TH[L.th],Y0=-(L.maxH+5)*T;
  // Wasser, Lava, Tiefe in den Gruben
  for(let C=colX(ox)-1;C<=colX(ox+VW)+1;C++)if(L.h[C]==null&&C>=0&&C<L.h.length){let a=C,b=C;while(L.h[a]==null&&a>0)a--;while(L.h[b]==null&&b<L.h.length)b++;const y=-min(L.h[a]??3,L.h[b]??3)*T+30-oy,x=C*T-ox;if(t.dach){for(let j=0;j<8;j++){X.globalAlpha=.12*(j+1);R('#0d1030',x,y-20+j*10,T,VH)}X.globalAlpha=1}else if(t.wolke){for(let i=0;i<3;i++)E(i%2?'#f4e4f8':'#ffffff',x+hash(C,i)*16,y+6+i*9+sin(time*1.5+C+i)*2,13,8,0);R('#ffffff',x,y+18,T,VH)}else{R(t.fl,x,y,T,VH);for(let i=0;i<T;i+=2){const w=sin(time*3+(C*T+i)*.12)*2;R(t.lava?'#ffd45e':t.innen?'#8fd05a':'#a8dcf4',x+i,y+w-1,2,2);R(t.fl,x+i,y+w+1,2,3)}if(t.lava&&hash(C,floor(time*2))>.8)R('#ffd45e',x+hash(C)*12,y-6-(time*2%1)*9,2,2);if(t.innen&&hash(C,floor(time*1.5))>.8)E('#8fd05a',x+8,y+4,2,2,0)}}
+ for(const h of L.hz)if(h.k==='springer'){const x=round(h.x-ox);if(x<-20||x>VW+20)continue;const u=(G.t+h.ph)%2.6,y=springY(h,G.t);if(y!=null)springerMalen(h,x,round(y-oy),u>.65,t);else if(u>2.1&&floor(time*10)%2)for(let i=0;i<3;i++)R(t.lava?'#ffd45e':'#dcf0ff',x-5+i*4,round(h.y-oy)-6-(i%2)*3,2,2)}
  for(let n=max(0,floor(ox/CW));n<=floor((ox+VW)/CW);n++)X.drawImage(stueck(L,n),round(n*CW-ox),round(Y0-oy));
  for(const p of L.pl){const x=p.x-ox+(p.wk?sin(time*50)*1.2:0);if(x>VW||x+p.w<0||p.weg>.4)continue;const y=p.y-oy+(p.weg>0?(1-(p.weg-0)/3)*0:0)+(p.fa||0);if(p.br){for(let i=0;i<p.w;i+=8){B(i%16?'#9a7a58':'#b08a60',x+i,y+(i%16?1:0),7,5,'#cfaa7c','#6a4a34')}continue}B('#a8744a',x,y,p.w,6,'#c9935e','#7a4a2c');for(let i=8;i<p.w;i+=16)R('#6a4028',x+i,y,1,6);for(const a of[4,p.w-7]){R(N,x+a-1,y+7,5,7);R('#7a4a2c',x+a,y+7,3,6)}}
  for(const p of L.mp){const x=p.px-p.w/2-ox,y=p.py-oy;if(x>VW+60||x<-100)continue;for(const a of[5,p.w-6])for(let j=0;j<14;j++)R(j%2?'#8b99ad':'#5d6a80',x+a,y-j*5-4,2,4);B('#8a5a34',x,y,p.w,7,'#b07a48','#5c3a22');for(const a of[1,p.w-5])R('#c3cedb',x+a,y,4,7)}}
